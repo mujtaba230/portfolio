@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior Data Engineer — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#060606;--white:#f2ede6;--accent:#c8f53a;
+  --gray:#111;--mid:#222;--muted:#666;
+  --font-d:'Unbounded',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+  --font-m:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);color:var(--white);
+  font-family:var(--font-b);overflow-x:hidden;cursor:none;
+}
+
+/* CURSOR */
+#cur{width:10px;height:10px;background:var(--accent);border-radius:50%;
+  position:fixed;pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .25s,height .25s}
+#cur-r{width:38px;height:38px;border:1px solid rgba(200,245,58,.45);border-radius:50%;
+  position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+body.hov #cur{width:22px;height:22px}
+body.hov #cur-r{width:64px;height:64px}
+
+/* CANVAS HERO */
+#hero{position:relative;height:100vh;overflow:hidden;background:var(--black)}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* HERO CONTENT */
+.hero-content{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:0 52px 68px;z-index:10;
+}
+.hero-tag{
+  display:flex;align-items:center;gap:14px;margin-bottom:28px;
+  opacity:0;transform:translateY(18px);animation:fu 1s .4s forwards;
+}
+.hero-tag span{font-family:var(--font-m);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent)}
+.hero-tag .line{flex:1;height:1px;background:var(--mid);max-width:70px}
+
+.hero-h1{
+  font-family:var(--font-d);font-weight:900;
+  font-size:clamp(60px,9.5vw,138px);line-height:.91;
+  letter-spacing:-.035em;text-transform:uppercase;
+}
+.h1-line{display:block;overflow:hidden}
+.h1-word{
+  display:inline-block;opacity:0;transform:translateY(105%);
+  animation:su 1s cubic-bezier(.16,1,.3,1) forwards;
+}
+.h1-word:nth-child(1){animation-delay:.18s}
+.h1-word:nth-child(2){animation-delay:.34s}
+.h1-word:nth-child(3){animation-delay:.5s}
+.h1-word:nth-child(4){animation-delay:.66s}
+.h1-word:nth-child(5){animation-delay:.82s}
+.acc{color:var(--accent)}
+
+.hero-bot{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-top:52px;opacity:0;transform:translateY(18px);animation:fu 1s 1s forwards;
+}
+.hero-desc{max-width:360px;font-size:14px;font-weight:300;line-height:1.75;
+  color:rgba(242,237,230,.65)}
+.scroll-rig{display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-rig span{font-family:var(--font-m);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
+.s-line{width:1px;height:55px;background:linear-gradient(to bottom,var(--accent),transparent);
+  animation:sp 2s ease-in-out infinite}
+
+/* floating chips */
+.chip{
+  position:absolute;font-family:var(--font-m);font-size:10px;
+  letter-spacing:.15em;text-transform:uppercase;
+  border:1px solid #2a2a2a;padding:8px 15px;border-radius:100px;
+  color:var(--muted);pointer-events:none;animation:fl 7s ease-in-out infinite;
+  backdrop-filter:blur(6px);background:rgba(6,6,6,.5);z-index:10;
+}
+.chip-1{top:22%;right:10%;animation-delay:0s}
+.chip-2{top:38%;right:5%;animation-delay:2s}
+.chip-3{top:55%;right:15%;animation-delay:4s}
+
+/* MARQUEE */
+.mq-wrap{border-top:1px solid var(--mid);border-bottom:1px solid var(--mid);
+  padding:17px 0;overflow:hidden;background:#0c0c0c}
+.mq-track{display:flex;gap:56px;width:max-content;animation:mq 22s linear infinite}
+.mq-item{font-family:var(--font-d);font-size:11px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  white-space:nowrap;display:flex;align-items:center;gap:18px}
+.mq-item .dot{width:5px;height:5px;background:var(--accent);border-radius:50%;flex-shrink:0}
+
+/* SECTIONS */
+section{padding:120px 52px}
+.s-label{font-family:var(--font-m);font-size:11px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:56px;
+  display:flex;align-items:center;gap:14px}
+.s-label::before{content:'';width:28px;height:1px;background:var(--accent)}
+
+/* WORKS */
+#works{padding-top:100px}
+.w-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:72px}
+.w-title{font-family:var(--font-d);font-size:clamp(34px,5vw,62px);font-weight:900;
+  line-height:.95;letter-spacing:-.03em;text-transform:uppercase;max-width:580px}
+.w-sub{max-width:260px;font-size:13px;color:var(--muted);line-height:1.7}
+
+.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--mid)}
+.p-card{background:var(--black);overflow:hidden;position:relative;cursor:none}
+.p-card a{display:block;text-decoration:none;color:inherit;padding:36px;height:100%}
+.p-card:first-child{grid-column:1/3}
+.p-card:first-child .p-img{height:460px}
+.p-img{width:100%;height:270px;background:var(--gray);margin-bottom:28px;
+  overflow:hidden;position:relative}
+.p-img-inner{width:100%;height:100%;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.p-card:hover .p-img-inner{transform:scale(1.04)}
+.p-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tag{font-family:var(--font-m);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--mid);padding:5px 12px;border-radius:100px;color:var(--muted);
+  transition:all .25s}
+.p-card:hover .tag{border-color:var(--accent);color:var(--accent)}
+.p-name{font-family:var(--font-d);font-size:clamp(18px,2.2vw,28px);font-weight:700;
+  letter-spacing:-.02em;text-transform:uppercase;margin-bottom:10px;transition:color .25s}
+.p-card:hover .p-name{color:var(--accent)}
+.p-desc{font-size:13px;color:var(--muted);line-height:1.7;max-width:460px}
+.p-arr{position:absolute;bottom:36px;right:36px;width:42px;height:42px;
+  border:1px solid var(--mid);border-radius:50%;display:flex;align-items:center;
+  justify-content:center;color:var(--muted);transition:all .3s}
+.p-card:hover .p-arr{background:var(--accent);border-color:var(--accent);color:var(--black);transform:rotate(45deg)}
+
+/* LIST PROJECTS */
+.p-list{display:flex;flex-direction:column;gap:2px;background:var(--mid)}
+.lp{background:var(--black);display:flex;align-items:center;
+  justify-content:space-between;padding:32px 40px;cursor:none;transition:background .3s;
+  position:relative;overflow:hidden}
+.lp::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;
+  background:var(--accent);transition:width .4s cubic-bezier(.16,1,.3,1)}
+.lp:hover::before{width:3px}
+.lp:hover{background:#0e0e0e}
+.lp-left{display:flex;align-items:center;gap:36px}
+.lp-yr{font-family:var(--font-m);font-size:12px;color:var(--muted);width:46px}
+.lp-name{font-family:var(--font-d);font-size:clamp(16px,1.8vw,24px);font-weight:700;
+  letter-spacing:-.02em;text-transform:uppercase;transition:color .3s}
+.lp:hover .lp-name{color:var(--accent)}
+.lp-tags{display:flex;gap:8px}
+.lp-right{display:flex;align-items:center;gap:16px}
+.lp-meta{font-family:var(--font-m);font-size:11px;color:var(--muted)}
+.lp-arr{width:34px;height:34px;border:1px solid var(--mid);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .3s}
+.lp:hover .lp-arr{background:var(--accent);border-color:var(--accent);color:var(--black);transform:rotate(45deg)}
+
+/* ABOUT */
+#about{background:#0a0a0a;position:relative;overflow:hidden}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.ab-h{font-family:var(--font-d);font-size:clamp(40px,5.5vw,72px);font-weight:900;
+  line-height:.94;letter-spacing:-.035em;text-transform:uppercase}
+.ab-h .acc{color:var(--accent)}
+.ab-right{display:flex;flex-direction:column;gap:36px;padding-top:4px}
+.ab-desc{font-size:14px;line-height:1.82;color:rgba(242,237,230,.68)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--mid)}
+.stat{background:#0a0a0a;padding:30px 26px}
+.stat-n{font-family:var(--font-d);font-size:46px;font-weight:900;letter-spacing:-.04em;
+  color:var(--accent);line-height:1;margin-bottom:7px}
+.stat-l{font-family:var(--font-m);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.sk-wrap{margin-top:56px;padding-top:56px;border-top:1px solid var(--mid)}
+.sk-t{font-family:var(--font-m);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:24px}
+.sk-g{display:flex;flex-wrap:wrap;gap:9px}
+.sk{font-family:var(--font-m);font-size:11px;letter-spacing:.07em;
+  border:1px solid var(--mid);padding:7px 15px;border-radius:100px;color:var(--white);
+  transition:all .22s;cursor:default}
+.sk:hover{background:var(--accent);color:var(--black);border-color:var(--accent)}
+
+/* TICKER */
+#ticker{border-top:1px solid var(--mid);border-bottom:1px solid var(--mid);overflow:hidden}
+.t-row{display:flex;gap:38px;width:max-content;padding:18px 0;border-bottom:1px solid var(--mid)}
+.t-row:last-child{border-bottom:none}
+.t-row-1{animation:mq 28s linear infinite}
+.t-row-2{animation:mq 22s linear infinite reverse}
+.t-item{font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;white-space:nowrap;color:var(--muted);
+  display:flex;align-items:center;gap:18px;transition:color .2s}
+.t-item:hover{color:var(--accent)}
+.t-sep{width:4px;height:4px;background:var(--mid);border-radius:50%}
+
+/* SERVICES */
+#services{background:var(--black)}
+.sv-h{max-width:680px;margin-bottom:72px}
+.sv-title{font-family:var(--font-d);font-size:clamp(34px,5vw,62px);font-weight:900;
+  line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:22px}
+.sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--mid)}
+.sv-card{background:var(--black);padding:42px 34px;transition:background .3s;
+  position:relative;overflow:hidden;cursor:none}
+.sv-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:0;
+  background:var(--accent);transition:height .4s cubic-bezier(.16,1,.3,1)}
+.sv-card:hover{background:#0d0d0d}
+.sv-card:hover::after{height:2px}
+.sv-num{font-family:var(--font-m);font-size:11px;color:var(--muted);letter-spacing:.14em;margin-bottom:32px}
+.sv-icon{margin-bottom:22px;color:var(--accent)}
+.sv-name{font-family:var(--font-d);font-size:16px;font-weight:700;letter-spacing:-.01em;
+  text-transform:uppercase;margin-bottom:14px}
+.sv-desc{font-size:13px;color:var(--muted);line-height:1.72}
+
+/* AWARDS */
+#awards{background:#0a0a0a;padding-top:80px;padding-bottom:80px}
+.aw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--mid)}
+.aw-card{background:#0a0a0a;padding:34px 26px;text-align:center}
+.aw-org{font-family:var(--font-d);font-size:19px;font-weight:900;letter-spacing:-.02em;
+  margin-bottom:14px;text-transform:uppercase}
+.aw-items{display:flex;flex-direction:column;gap:7px}
+.aw-item{font-family:var(--font-m);font-size:11px;letter-spacing:.09em;color:var(--muted)}
+.aw-item span{color:var(--accent)}
+
+/* CONTACT */
+#contact{background:var(--black);min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden}
+.ct-inner{width:100%;max-width:800px;margin:0 auto}
+.ct-to{font-family:var(--font-m);font-size:11px;letter-spacing:.24em;
+  color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.ct-h{font-family:var(--font-d);font-size:clamp(50px,8vw,110px);font-weight:900;
+  line-height:.88;letter-spacing:-.04em;text-transform:uppercase;margin-bottom:56px}
+.ct-email{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ct-em{color:var(--accent);font-size:clamp(14px,1.8vw,22px);font-weight:400;
+  font-family:var(--font-m);letter-spacing:.02em}
+.bot-win{border:1px solid var(--mid);background:#0c0c0c;border-radius:4px;overflow:hidden}
+.bot-bar{background:var(--mid);padding:13px 18px;display:flex;align-items:center;gap:10px}
+.bot-dots{display:flex;gap:6px}
+.bd{width:10px;height:10px;border-radius:50%}
+.bd:nth-child(1){background:#ff5f57}
+.bd:nth-child(2){background:#febc2e}
+.bd:nth-child(3){background:#28c840}
+.bot-tit{font-family:var(--font-m);font-size:11px;letter-spacing:.08em;color:var(--muted);margin-left:auto}
+.bot-body{padding:28px;min-height:320px}
+.b-msg{background:var(--mid);border-radius:4px 14px 14px 14px;padding:13px 16px;
+  font-size:13px;line-height:1.65;color:rgba(242,237,230,.85);max-width:80%;margin-bottom:18px;
+  display:none;animation:fu .4s ease forwards}
+.b-msg.show{display:block}
+.b-choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.b-choice{font-family:var(--font-m);font-size:11px;letter-spacing:.07em;
+  border:1px solid var(--mid);padding:7px 14px;border-radius:100px;
+  background:transparent;color:var(--white);cursor:pointer;transition:all .2s}
+.b-choice:hover,.b-choice.sel{background:var(--accent);border-color:var(--accent);color:var(--black)}
+.b-irow{display:flex;gap:10px;margin-top:16px}
+.b-inp{flex:1;background:transparent;border:1px solid var(--mid);border-radius:4px;
+  padding:11px 14px;font-family:var(--font-m);font-size:12px;color:var(--white);outline:none;transition:border-color .2s}
+.b-inp:focus{border-color:var(--accent)}
+.b-inp::placeholder{color:var(--muted)}
+.b-sub{background:var(--accent);color:var(--black);border:none;padding:11px 22px;
+  border-radius:4px;font-family:var(--font-d);font-size:10px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .2s,opacity .2s}
+.b-sub:hover{transform:scale(1.03)}
+.b-sub:disabled{opacity:.4;cursor:not-allowed}
+
+/* FOOTER */
+footer{background:#0a0a0a;border-top:1px solid var(--mid);padding:56px 52px}
+.ft-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px;margin-bottom:56px}
+.ft-brand{font-family:var(--font-d);font-size:clamp(34px,5vw,58px);font-weight:900;
+  letter-spacing:-.04em;text-transform:uppercase;line-height:1;margin-bottom:18px}
+.ft-tag{font-family:var(--font-m);font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted)}
+.ft-ct{font-family:var(--font-m);font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-links a{font-size:14px;color:rgba(242,237,230,.65);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--accent)}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;
+  padding-top:36px;border-top:1px solid var(--mid)}
+.ft-copy{font-family:var(--font-m);font-size:11px;letter-spacing:.09em;color:var(--muted)}
+.ft-loc{font-family:var(--font-m);font-size:11px;letter-spacing:.09em;color:var(--muted);text-align:right}
+.ft-loc span{color:var(--accent)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(38px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.rv.vi{opacity:1;transform:translateY(0)}
+.rv-1{transition-delay:.1s}.rv-2{transition-delay:.2s}.rv-3{transition-delay:.3s}
+
+/* NOISE */
+.noise{position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* KEYFRAMES */
+@keyframes fu{to{opacity:1;transform:translateY(0)}}
+@keyframes su{to{opacity:1;transform:translateY(0)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes sp{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.35;transform:scaleY(.65)}}
+
+/* GLOW EFFECT - for elements that should have it */
+.glow-accent{
+  text-shadow:0 0 40px rgba(200,245,58,.35),0 0 80px rgba(200,245,58,.15);
+}
+
+@media(max-width:768px){
+  nav{padding:18px 22px}
+  section{padding:72px 22px}
+  .hero-content{padding:0 22px 44px}
+  .p-grid{grid-template-columns:1fr}
+  .p-card:first-child{grid-column:1}
+  .ab-grid,.ft-grid{grid-template-columns:1fr;gap:36px}
+  .sv-grid{grid-template-columns:1fr}
+  .aw-grid{grid-template-columns:1fr 1fr}
+  .w-header{flex-direction:column;gap:20px}
+  .lp{flex-direction:column;align-items:flex-start;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- NAV -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:26px 52px;mix-blend-mode:difference;">
+  <div style="font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">YN.DataEng</div>
+  <ul style="display:flex;gap:32px;list-style:none">
+    <li><a href="#works" style="font-family:var(--font-b);font-size:13px;color:var(--white);text-decoration:none;opacity:.7;letter-spacing:.04em">Projects</a></li>
+    <li><a href="#about" style="font-family:var(--font-b);font-size:13px;color:var(--white);text-decoration:none;opacity:.7;letter-spacing:.04em">About</a></li>
+    <li><a href="#services" style="font-family:var(--font-b);font-size:13px;color:var(--white);text-decoration:none;opacity:.7;letter-spacing:.04em">Expertise</a></li>
+    <li><a href="#contact" style="font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--black);background:var(--accent);padding:10px 20px;border-radius:100px;text-decoration:none">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- Color spill / glow orbs -->
+  <div style="position:absolute;top:-10%;left:60%;width:600px;height:600px;
+    background:radial-gradient(circle,rgba(200,245,58,.12) 0%,transparent 70%);
+    pointer-events:none;z-index:5;animation:fl 8s ease-in-out infinite"></div>
+  <div style="position:absolute;bottom:-10%;right:-5%;width:500px;height:500px;
+    background:radial-gradient(circle,rgba(200,245,58,.07) 0%,transparent 70%);
+    pointer-events:none;z-index:5;animation:fl 6s ease-in-out 3s infinite"></div>
+  <div style="position:absolute;top:30%;left:-5%;width:400px;height:400px;
+    background:radial-gradient(circle,rgba(100,180,255,.05) 0%,transparent 70%);
+    pointer-events:none;z-index:5"></div>
+
+  <div class="chip chip-1">Apache Spark</div>
+  <div class="chip chip-2">7+ Yrs XP</div>
+  <div class="chip chip-3">Snowflake ❄</div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <div class="line"></div>
+      <span>Senior Data Engineer</span>
+      <span>·</span>
+      <span>Pipeline Architect</span>
+      <span>·</span>
+      <span>Cloud Native</span>
+    </div>
+
+    <h1 class="hero-h1">
+      <span class="h1-line"><span class="h1-word">Building</span></span>
+      <span class="h1-line"><span class="h1-word acc">Data</span>&nbsp;<span class="h1-word">Systems</span></span>
+      <span class="h1-line"><span class="h1-word">That</span> <span class="h1-word" style="color:var(--accent);text-shadow:0 0 60px rgba(200,245,58,.5),0 0 120px rgba(200,245,58,.2)">Scale.</span></span>
+    </h1>
+
+    <div class="hero-bot">
+      <p class="hero-desc">Senior Data Engineer specializing in large-scale distributed systems, real-time streaming pipelines, and cloud-native data infrastructure — turning raw data into organizational superpowers.</p>
+      <div class="scroll-rig">
+        <div class="s-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="mq-wrap">
+  <div class="mq-track">
+    <div class="mq-item"><span class="dot"></span>Apache Spark</div>
+    <div class="mq-item"><span class="dot"></span>Apache Kafka</div>
+    <div class="mq-item"><span class="dot"></span>Airflow</div>
+    <div class="mq-item"><span class="dot"></span>dbt Core</div>
+    <div class="mq-item"><span class="dot"></span>Snowflake</div>
+    <div class="mq-item"><span class="dot"></span>BigQuery</div>
+    <div class="mq-item"><span class="dot"></span>AWS Glue</div>
+    <div class="mq-item"><span class="dot"></span>Databricks</div>
+    <div class="mq-item"><span class="dot"></span>Terraform</div>
+    <div class="mq-item"><span class="dot"></span>PySpark</div>
+    <div class="mq-item"><span class="dot"></span>Delta Lake</div>
+    <div class="mq-item"><span class="dot"></span>Apache Flink</div>
+    <div class="mq-item"><span class="dot"></span>Apache Spark</div>
+    <div class="mq-item"><span class="dot"></span>Apache Kafka</div>
+    <div class="mq-item"><span class="dot"></span>Airflow</div>
+    <div class="mq-item"><span class="dot"></span>dbt Core</div>
+    <div class="mq-item"><span class="dot"></span>Snowflake</div>
+    <div class="mq-item"><span class="dot"></span>BigQuery</div>
+    <div class="mq-item"><span class="dot"></span>AWS Glue</div>
+    <div class="mq-item"><span class="dot"></span>Databricks</div>
+    <div class="mq-item"><span class="dot"></span>Terraform</div>
+    <div class="mq-item"><span class="dot"></span>PySpark</div>
+    <div class="mq-item"><span class="dot"></span>Delta Lake</div>
+    <div class="mq-item"><span class="dot"></span>Apache Flink</div>
+  </div>
+</div>
+
+<!-- WORKS -->
+<section id="works">
+  <div class="w-header rv">
+    <div>
+      <div class="s-label">Featured Projects</div>
+      <h2 class="w-title">Handcrafted Pipelines.<br>Proven at Scale.</h2>
+    </div>
+    <p class="w-sub">End-to-end data infrastructure built for real-world volume, reliability, and speed.</p>
+  </div>
+
+  <div class="p-grid">
+    <!-- Big card -->
+    <div class="p-card rv">
+      <a href="#">
+        <div class="p-img">
+          <div class="p-img-inner">
+            <canvas id="dag-canvas" style="width:100%;height:100%"></canvas>
+          </div>
+        </div>
+        <div class="p-tags">
+          <span class="tag">Spark</span><span class="tag">Airflow</span>
+          <span class="tag">Snowflake</span><span class="tag">dbt</span><span class="tag">AWS</span>
+        </div>
+        <div class="p-name">Real-Time Data Platform</div>
+        <p class="p-desc">Architected an end-to-end streaming + batch pipeline processing 4TB/day across 12 data sources — reducing reporting latency from 24 hours to under 3 seconds.</p>
+        <div class="p-arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </a>
+    </div>
+
+    <div class="p-card rv rv-1">
+      <a href="#">
+        <div class="p-img">
+          <div class="p-img-inner">
+            <canvas id="bar-canvas" style="width:100%;height:100%"></canvas>
+          </div>
+        </div>
+        <div class="p-tags"><span class="tag">BigQuery</span><span class="tag">dbt</span><span class="tag">Terraform</span></div>
+        <div class="p-name">Analytics Data Warehouse</div>
+        <p class="p-desc">Multi-petabyte analytics warehouse on BigQuery supporting 200+ analysts — cutting query costs by 67% through intelligent partitioning and clustering.</p>
+        <div class="p-arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </a>
+    </div>
+
+    <div class="p-card rv rv-2">
+      <a href="#">
+        <div class="p-img">
+          <div class="p-img-inner">
+            <canvas id="stream-canvas" style="width:100%;height:100%"></canvas>
+          </div>
+        </div>
+        <div class="p-tags"><span class="tag">Kafka</span><span class="tag">Flink</span><span class="tag">Redis</span></div>
+        <div class="p-name">Event Streaming Platform</div>
+        <p class="p-desc">Kafka-based event streaming platform handling 2.4M events/second with sub-15ms latency, powering real-time recommendations for 8M users.</p>
+        <div class="p-arr"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="p-list" style="margin-top:2px">
+    <div class="lp rv"><div class="lp-left"><span class="lp-yr">2024</span><span class="lp-name">ML Feature Store</span><div class="lp-tags"><span class="tag">Feast</span><span class="tag">Redis</span><span class="tag">AWS</span></div></div><div class="lp-right"><span class="lp-meta">Reduced model training time by 40%</span><div class="lp-arr"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div></div>
+    <div class="lp rv rv-1"><div class="lp-left"><span class="lp-yr">2023</span><span class="lp-name">Data Lakehouse Migration</span><div class="lp-tags"><span class="tag">Delta Lake</span><span class="tag">Databricks</span></div></div><div class="lp-right"><span class="lp-meta">Migrated 200TB legacy warehouse</span><div class="lp-arr"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div></div>
+    <div class="lp rv rv-2"><div class="lp-left"><span class="lp-yr">2022</span><span class="lp-name">Data Quality Framework</span><div class="lp-tags"><span class="tag">Great Expectations</span><span class="tag">Monte Carlo</span></div></div><div class="lp-right"><span class="lp-meta">Reduced data incidents by 85%</span><div class="lp-arr"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div></div>
+    <div class="lp rv rv-3"><div class="lp-left"><span class="lp-yr">2021</span><span class="lp-name">Real-Time Fraud Detection</span><div class="lp-tags"><span class="tag">Flink</span><span class="tag">Kafka</span><span class="tag">ML</span></div></div><div class="lp-right"><span class="lp-meta">$4M annual fraud prevented</span><div class="lp-arr"><svg width="12" height="12" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="ab-grid">
+    <div class="rv">
+      <div class="s-label">About</div>
+      <h2 class="ab-h">Human<br><span class="acc">Thinker.</span><br>Data<br>Builder.</h2>
+    </div>
+    <div class="ab-right">
+      <p class="ab-desc rv">With 7+ years architecting data infrastructure for high-growth companies, I specialize in designing systems that are not just functional — but operationally beautiful. I've processed billions of events, built pipelines trusted by executives, and mentored engineering teams to deliver at scale.</p>
+      <p class="ab-desc rv rv-1">I believe great data engineering is invisible. Users don't notice your pipeline — they just see answers. Fast, accurate, always on. That's the craft I obsess over.</p>
+      <div class="stats rv rv-2">
+        <div class="stat"><div class="stat-n">7+</div><div class="stat-l">Years Experience</div></div>
+        <div class="stat"><div class="stat-n">12+</div><div class="stat-l">Products Shipped</div></div>
+        <div class="stat"><div class="stat-n">4TB</div><div class="stat-l">Daily Data</div></div>
+        <div class="stat"><div class="stat-n">99.9%</div><div class="stat-l">Pipeline Uptime</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sk-wrap rv">
+    <div class="sk-t">Tech Stack</div>
+    <div class="sk-g">
+      <span class="sk">Apache Spark</span><span class="sk">Apache Kafka</span><span class="sk">Apache Flink</span>
+      <span class="sk">Apache Airflow</span><span class="sk">dbt Core</span><span class="sk">Snowflake</span>
+      <span class="sk">BigQuery</span><span class="sk">Databricks</span><span class="sk">Delta Lake</span>
+      <span class="sk">AWS (S3, Glue, EMR)</span><span class="sk">GCP Dataflow</span><span class="sk">Azure Data Factory</span>
+      <span class="sk">Python / PySpark</span><span class="sk">SQL / PostgreSQL</span><span class="sk">Terraform</span>
+      <span class="sk">Docker / Kubernetes</span><span class="sk">Feast Feature Store</span><span class="sk">Great Expectations</span>
+      <span class="sk">Apache Iceberg</span><span class="sk">Prefect</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="t-row t-row-1">
+    <div class="t-item">Apache Spark<span class="t-sep"></span></div>
+    <div class="t-item">Kafka Streams<span class="t-sep"></span></div>
+    <div class="t-item">dbt Core<span class="t-sep"></span></div>
+    <div class="t-item">Snowflake<span class="t-sep"></span></div>
+    <div class="t-item">Databricks<span class="t-sep"></span></div>
+    <div class="t-item">BigQuery<span class="t-sep"></span></div>
+    <div class="t-item">Apache Airflow<span class="t-sep"></span></div>
+    <div class="t-item">Delta Lake<span class="t-sep"></span></div>
+    <div class="t-item">AWS Glue<span class="t-sep"></span></div>
+    <div class="t-item">Apache Flink<span class="t-sep"></span></div>
+    <div class="t-item">Apache Spark<span class="t-sep"></span></div>
+    <div class="t-item">Kafka Streams<span class="t-sep"></span></div>
+    <div class="t-item">dbt Core<span class="t-sep"></span></div>
+    <div class="t-item">Snowflake<span class="t-sep"></span></div>
+    <div class="t-item">Databricks<span class="t-sep"></span></div>
+    <div class="t-item">BigQuery<span class="t-sep"></span></div>
+    <div class="t-item">Apache Airflow<span class="t-sep"></span></div>
+    <div class="t-item">Delta Lake<span class="t-sep"></span></div>
+    <div class="t-item">AWS Glue<span class="t-sep"></span></div>
+    <div class="t-item">Apache Flink<span class="t-sep"></span></div>
+  </div>
+  <div class="t-row t-row-2">
+    <div class="t-item">Python / PySpark<span class="t-sep"></span></div>
+    <div class="t-item">Terraform<span class="t-sep"></span></div>
+    <div class="t-item">Kubernetes<span class="t-sep"></span></div>
+    <div class="t-item">PostgreSQL<span class="t-sep"></span></div>
+    <div class="t-item">Redis<span class="t-sep"></span></div>
+    <div class="t-item">Feast Feature Store<span class="t-sep"></span></div>
+    <div class="t-item">Great Expectations<span class="t-sep"></span></div>
+    <div class="t-item">Monte Carlo<span class="t-sep"></span></div>
+    <div class="t-item">Apache Iceberg<span class="t-sep"></span></div>
+    <div class="t-item">Prefect<span class="t-sep"></span></div>
+    <div class="t-item">Python / PySpark<span class="t-sep"></span></div>
+    <div class="t-item">Terraform<span class="t-sep"></span></div>
+    <div class="t-item">Kubernetes<span class="t-sep"></span></div>
+    <div class="t-item">PostgreSQL<span class="t-sep"></span></div>
+    <div class="t-item">Redis<span class="t-sep"></span></div>
+    <div class="t-item">Feast Feature Store<span class="t-sep"></span></div>
+    <div class="t-item">Great Expectations<span class="t-sep"></span></div>
+    <div class="t-item">Monte Carlo<span class="t-sep"></span></div>
+    <div class="t-item">Apache Iceberg<span class="t-sep"></span></div>
+    <div class="t-item">Prefect<span class="t-sep"></span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sv-h rv">
+    <div class="s-label">Expertise</div>
+    <h2 class="sv-title">What I<br>Build Best.</h2>
+  </div>
+  <div class="sv-grid">
+    <div class="sv-card rv"><div class="sv-num">01</div><div class="sv-icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M4 7h22M4 15h22M4 23h15" stroke="#c8f53a" stroke-width="1.4" stroke-linecap="round"/><circle cx="26" cy="23" r="4" stroke="#c8f53a" stroke-width="1.4"/></svg></div><div class="sv-name">Pipeline Architecture</div><p class="sv-desc">End-to-end batch and streaming pipelines. From raw ingestion to analytics-ready datasets — built for reliability, observability, and scale.</p></div>
+    <div class="sv-card rv rv-1"><div class="sv-num">02</div><div class="sv-icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect x="3" y="3" width="10" height="10" rx="2" stroke="#c8f53a" stroke-width="1.4"/><rect x="17" y="3" width="10" height="10" rx="2" stroke="#c8f53a" stroke-width="1.4"/><rect x="3" y="17" width="10" height="10" rx="2" stroke="#c8f53a" stroke-width="1.4"/><rect x="17" y="17" width="10" height="10" rx="2" stroke="#c8f53a" stroke-width="1.4"/><line x1="13" y1="8" x2="17" y2="8" stroke="#c8f53a" stroke-width="1.4"/><line x1="13" y1="22" x2="17" y2="22" stroke="#c8f53a" stroke-width="1.4"/><line x1="8" y1="13" x2="8" y2="17" stroke="#c8f53a" stroke-width="1.4"/><line x1="22" y1="13" x2="22" y2="17" stroke="#c8f53a" stroke-width="1.4"/></svg></div><div class="sv-name">Data Warehouse Design</div><p class="sv-desc">Dimensional modeling, dbt transformations, and analytics infrastructure on Snowflake, BigQuery, and Redshift — optimized for cost and speed.</p></div>
+    <div class="sv-card rv rv-2"><div class="sv-num">03</div><div class="sv-icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><polyline points="3,21 9,13 15,17 21,7 27,11" stroke="#c8f53a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="11" r="2" fill="#c8f53a"/></svg></div><div class="sv-name">Real-Time Streaming</div><p class="sv-desc">Kafka, Flink, and Spark Streaming for sub-second event processing, CDC pipelines, and live analytics at millions of events/sec.</p></div>
+    <div class="sv-card rv"><div class="sv-num">04</div><div class="sv-icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M15 3C8.37 3 3 8.37 3 15s5.37 12 12 12 12-5.37 12-12S21.63 3 15 3z" stroke="#c8f53a" stroke-width="1.4"/><path d="M15 3c-3 4-3 20 0 24M15 3c3 4 3 20 0 24" stroke="#c8f53a" stroke-width="1.4"/><line x1="3" y1="15" x2="27" y2="15" stroke="#c8f53a" stroke-width="1.4"/></svg></div><div class="sv-name">Cloud Infrastructure</div><p class="sv-desc">IaC-first data platform design on AWS, GCP, and Azure. Terraform modules, cost optimization, and security-compliant architecture.</p></div>
+    <div class="sv-card rv rv-1"><div class="sv-num">05</div><div class="sv-icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="4" stroke="#c8f53a" stroke-width="1.4"/><path d="M15 3v4M15 23v4M3 15h4M23 15h4" stroke="#c8f53a" stroke-width="1.4" stroke-linecap="round"/><path d="M7 7l2.8 2.8M20.2 20.2l2.8 2.8M7 23l2.8-2.8M20.2 9.8l2.8-2.8" stroke="#c8f53a" stroke-width="1.4" stroke-linecap="round"/></svg></div><div class="sv-name">ML Platform Engineering</div><p class="sv-desc">Feature stores, training data pipelines, model serving infrastructure, and experiment tracking — bridging data and ML teams.</p></div>
+    <div class="sv-card rv rv-2"><div class="sv-num">06</div><div class="sv-icon"><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M3 19l7-7 5 5 7-10 5 5" stroke="#c8f53a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="24" height="24" rx="2" stroke="#c8f53a" stroke-width="1.4"/></svg></div><div class="sv-name">Data Observability</div><p class="sv-desc">Data quality frameworks, lineage tracking, SLA monitoring, and alerting systems — ensuring your data never lies to the business.</p></div>
+  </div>
+</section>
+
+<!-- AWARDS / IMPACT -->
+<section id="awards" style="padding-top:80px;padding-bottom:80px">
+  <div class="s-label rv">Recognition & Impact</div>
+  <h2 class="w-title rv" style="margin-bottom:56px">To truly scale,<br>you have to architect<br>differently.</h2>
+  <div class="aw-grid rv">
+    <div class="aw-card"><div class="aw-org">Scale</div><div class="aw-items"><div class="aw-item">Processed <span>4TB+/day</span></div><div class="aw-item">Across <span>12</span> sources</div><div class="aw-item">Single platform</div></div></div>
+    <div class="aw-card"><div class="aw-org">Latency</div><div class="aw-items"><div class="aw-item">From <span>24h</span> → <span>3s</span></div><div class="aw-item">Reporting latency</div><div class="aw-item">cut by <span>99.99%</span></div></div></div>
+    <div class="aw-card"><div class="aw-org">Savings</div><div class="aw-items"><div class="aw-item"><span>$1.2M</span> annual</div><div class="aw-item">cloud costs</div><div class="aw-item">reduced</div></div></div>
+    <div class="aw-card"><div class="aw-org">Uptime</div><div class="aw-items"><div class="aw-item"><span>99.94%</span> SLA</div><div class="aw-item">across pipelines</div><div class="aw-item">2+ years sustained</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <!-- bg glow -->
+  <div style="position:absolute;top:20%;left:-10%;width:500px;height:500px;
+    background:radial-gradient(circle,rgba(200,245,58,.08) 0%,transparent 70%);pointer-events:none"></div>
+  <div class="ct-inner">
+    <div class="ct-to rv">TO: HIRING MANAGER / COLLABORATOR</div>
+    <h2 class="ct-h rv">LET'S<br>TALK<br>
+      <div class="ct-email">IDEAS
+        <span class="ct-em">your@email.com</span>
+      </div>
+    </h2>
+    <div class="bot-win rv">
+      <div class="bot-bar">
+        <div class="bot-dots"><div class="bd"></div><div class="bd"></div><div class="bd"></div></div>
+        <div class="bot-tit">Pipeline Bot v1.0 — Contact Assistant</div>
+      </div>
+      <div class="bot-body" id="botBody">
+        <div class="b-msg show" id="msg0">👋 Hey! I'm the Pipeline Bot. Ready to connect you with a Senior Data Engineer. Let's go — hit the button below 👇</div>
+        <div class="b-choices" id="step0"><button class="b-choice" onclick="botStep(1)">Let's go →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand">Data.<br>Eng.</div>
+      <div class="ft-tag">Building Tomorrow's<br>Infrastructure — Today</div>
+    </div>
+    <div>
+      <div class="ft-ct">Navigation</div>
+      <ul class="ft-links">
+        <li><a href="#works">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Expertise</a></li>
+        <li><a href="#contact">Hire Me</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-ct">Connect</div>
+      <ul class="ft-links">
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Medium / Blog</a></li>
+        <li><a href="#">your@email.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-copy">©2026 Your Name. All Rights Reserved.</div>
+    <div class="ft-loc">Working from<br><span>Lahore, PK</span> & Remote Worldwide</div>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+(function anim(){
+  rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(anim);
+})();
+document.querySelectorAll('a,button,.b-choice,.sk,.p-card,.lp,.sv-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+// ── HERO CANVAS — Particle Data Network ──
+(function(){
+  const canvas=document.getElementById('hero-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,particles=[];
+  const ACCENT='rgba(200,245,58,';
+  const NUM=90;
+
+  function resize(){
+    W=canvas.width=canvas.offsetWidth;
+    H=canvas.height=canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize',()=>{resize();init();});
+
+  class Particle{
+    constructor(){this.reset(true)}
+    reset(fresh){
+      this.x=Math.random()*W;
+      this.y=fresh?Math.random()*H:Math.random()*H;
+      this.vx=(Math.random()-.5)*.4;
+      this.vy=(Math.random()-.5)*.3;
+      this.r=Math.random()*1.8+.6;
+      this.a=Math.random()*.7+.15;
+      this.pulse=Math.random()*Math.PI*2;
+      this.pulseSpeed=Math.random()*.02+.008;
+      this.type=Math.random()<.15?'bright':'normal';
+    }
+    update(){
+      this.x+=this.vx;this.y+=this.vy;
+      this.pulse+=this.pulseSpeed;
+      if(this.x<-20)this.x=W+20;
+      if(this.x>W+20)this.x=-20;
+      if(this.y<-20)this.y=H+20;
+      if(this.y>H+20)this.y=-20;
+    }
+    draw(){
+      const pa=this.a*(0.7+0.3*Math.sin(this.pulse));
+      if(this.type==='bright'){
+        // Glowing node
+        const g=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r*8);
+        g.addColorStop(0,ACCENT+(pa*1.2)+')');
+        g.addColorStop(0.4,ACCENT+(pa*.4)+')');
+        g.addColorStop(1,ACCENT+'0)');
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.r*8,0,Math.PI*2);
+        ctx.fillStyle=g;ctx.fill();
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+        ctx.fillStyle=ACCENT+pa+')';ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+        ctx.fillStyle=ACCENT+(pa*.5)+')';ctx.fill();
+      }
+    }
+  }
+
+  function init(){
+    particles=[];
+    for(let i=0;i<NUM;i++) particles.push(new Particle());
+  }
+  init();
+
+  let mox=W/2,moy=H/2;
+  window.addEventListener('mousemove',e=>{mox=e.clientX;moy=e.clientY;});
+
+  function drawConnections(){
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x;
+        const dy=particles[i].y-particles[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<140){
+          const a=(1-d/140)*.25;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle=ACCENT+a+')';
+          ctx.lineWidth=.8;
+          ctx.stroke();
+        }
+      }
+      // Mouse attraction lines
+      const dx=particles[i].x-mox;
+      const dy=particles[i].y-moy;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<200){
+        const a=(1-d/200)*.5;
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(mox,moy);
+        ctx.strokeStyle=ACCENT+a+')';
+        ctx.lineWidth=1;
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Floating data nodes (DAG-like)
+  const nodes=[
+    {x:.15,y:.45,label:'S3 Raw',col:'#c8f53a'},
+    {x:.15,y:.6,label:'Kafka',col:'#888'},
+    {x:.38,y:.52,label:'Spark ETL',col:'#c8f53a'},
+    {x:.62,y:.4,label:'Snowflake',col:'#888'},
+    {x:.62,y:.62,label:'BigQuery',col:'#888'},
+    {x:.85,y:.52,label:'dbt',col:'#c8f53a'},
+  ];
+  const edges=[[0,2],[1,2],[2,3],[2,4],[3,5],[4,5]];
+  let dashOff=0;
+
+  function drawDAG(){
+    // Edges
+    edges.forEach(([a,b])=>{
+      const p1=nodes[a],p2=nodes[b];
+      const x1=p1.x*W,y1=p1.y*H,x2=p2.x*W,y2=p2.y*H;
+      const bright=p1.col==='#c8f53a'&&p2.col==='#c8f53a';
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
+      ctx.strokeStyle=bright?ACCENT+'.5)':'rgba(80,80,80,.35)';
+      ctx.lineWidth=bright?1.2:.8;
+      ctx.setLineDash([6,5]);
+      ctx.lineDashOffset=dashOff;
+      ctx.stroke();
+      ctx.restore();
+    });
+    // Nodes
+    nodes.forEach(n=>{
+      const x=n.x*W,y=n.y*H;
+      const bright=n.col==='#c8f53a';
+      if(bright){
+        const g=ctx.createRadialGradient(x,y,0,x,y,28);
+        g.addColorStop(0,'rgba(200,245,58,.2)');
+        g.addColorStop(1,'rgba(200,245,58,0)');
+        ctx.beginPath();ctx.arc(x,y,28,0,Math.PI*2);
+        ctx.fillStyle=g;ctx.fill();
+      }
+      // Box
+      ctx.fillStyle=bright?'rgba(16,28,6,.9)':'rgba(20,20,20,.85)';
+      ctx.strokeStyle=bright?'rgba(200,245,58,.85)':'rgba(60,60,60,.7)';
+      ctx.lineWidth=bright?1.2:.8;
+      roundRect(ctx,x-42,y-14,84,28,4);
+      ctx.fill();ctx.stroke();
+      ctx.fillStyle=bright?'#c8f53a':'#888';
+      ctx.font=`${bright?'500':'400'} 10px 'DM Mono', monospace`;
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(n.label,x,y);
+    });
+  }
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);
+    ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+  }
+
+  // Color spill / light leak
+  let t=0;
+  function drawSpill(){
+    t+=.005;
+    // Top right accent glow
+    const g1=ctx.createRadialGradient(W*.85,H*.1,0,W*.85,H*.1,W*.55);
+    g1.addColorStop(0,`rgba(200,245,58,${.08+.04*Math.sin(t)})`);
+    g1.addColorStop(1,'rgba(200,245,58,0)');
+    ctx.fillStyle=g1;ctx.fillRect(0,0,W,H);
+    // Left blue tint
+    const g2=ctx.createRadialGradient(0,H*.6,0,0,H*.6,W*.4);
+    g2.addColorStop(0,`rgba(60,140,255,${.04+.02*Math.sin(t+1)})`);
+    g2.addColorStop(1,'rgba(60,140,255,0)');
+    ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+    // Center pulse on mouse
+    const g3=ctx.createRadialGradient(mox,moy,0,mox,moy,120);
+    g3.addColorStop(0,`rgba(200,245,58,${.06+.03*Math.sin(t*2)})`);
+    g3.addColorStop(1,'rgba(200,245,58,0)');
+    ctx.fillStyle=g3;ctx.fillRect(0,0,W,H);
+  }
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    drawSpill();
+    drawConnections();
+    particles.forEach(p=>{p.update();p.draw();});
+    drawDAG();
+    dashOff-=.5;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// ── DAG PROJECT CARD CANVAS ──
+(function(){
+  const c=document.getElementById('dag-canvas');
+  if(!c)return;
+  c.width=c.offsetWidth||900;c.height=c.offsetHeight||460;
+  const ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  const ACCENT='rgba(200,245,58,';
+  let dash=0;
+
+  const nodes=[
+    {x:.1,y:.38,l:'S3 Raw',a:true},{x:.1,y:.6,l:'Kafka',a:false},
+    {x:.35,y:.49,l:'Spark ETL',a:true,big:true},
+    {x:.6,y:.3,l:'Snowflake',a:false},{x:.6,y:.62,l:'BigQuery',a:false},
+    {x:.85,y:.49,l:'dbt Models',a:true},
+  ];
+  const edges=[[0,2],[1,2],[2,3],[2,4],[3,5],[4,5]];
+
+  function rr(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);
+    ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);
+  }
+
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0d1117';ctx.fillRect(0,0,W,H);
+    // grid
+    ctx.strokeStyle='rgba(30,50,30,.4)';ctx.lineWidth=.5;
+    for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    t+=.01;
+
+    // glow bg
+    const g=ctx.createRadialGradient(W*.5,H*.5,0,W*.5,H*.5,W*.45);
+    g.addColorStop(0,`rgba(200,245,58,${.06+.03*Math.sin(t)})`);
+    g.addColorStop(1,'rgba(200,245,58,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+    edges.forEach(([a,b])=>{
+      const p1=nodes[a],p2=nodes[b];
+      const x1=p1.x*W,y1=p1.y*H,x2=p2.x*W,y2=p2.y*H;
+      const bright=p1.a&&p2.a;
+      ctx.save();
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
+      ctx.strokeStyle=bright?ACCENT+'.6)':'rgba(70,70,70,.4)';
+      ctx.lineWidth=bright?1.5:1;
+      ctx.setLineDash([7,5]);ctx.lineDashOffset=dash;
+      ctx.stroke();ctx.restore();
+    });
+    dash-=.6;
+
+    nodes.forEach((n,i)=>{
+      const x=n.x*W,y=n.y*H;
+      const w=n.big?110:90,h=n.big?34:28;
+      if(n.a){
+        const g2=ctx.createRadialGradient(x,y,0,x,y,40);
+        g2.addColorStop(0,'rgba(200,245,58,.18)');
+        g2.addColorStop(1,'rgba(200,245,58,0)');
+        ctx.fillStyle=g2;ctx.fillRect(x-50,y-50,100,100);
+      }
+      ctx.fillStyle=n.a?'rgba(14,24,6,.95)':'rgba(18,18,18,.9)';
+      ctx.strokeStyle=n.a?`rgba(200,245,58,${.7+.3*Math.sin(t+i)})`:'rgba(55,55,55,.7)';
+      ctx.lineWidth=n.a?1.5:1;
+      rr(ctx,x-w/2,y-h/2,w,h,4);ctx.fill();ctx.stroke();
+      ctx.fillStyle=n.a?'#c8f53a':'#777';
+      ctx.font=`${n.big?'600':'400'} 11px 'DM Mono',monospace`;
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(n.l,x,y);
+    });
+
+    // metrics
+    ctx.fillStyle='rgba(200,245,58,.5)';ctx.font='10px DM Mono,monospace';ctx.textAlign='left';
+    ctx.fillText('● HEALTHY  |  4TB/day  |  SLA 99.94%  |  847 tasks today',20,H-18);
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── BAR CHART CANVAS ──
+(function(){
+  const c=document.getElementById('bar-canvas');
+  if(!c)return;
+  c.width=c.offsetWidth||440;c.height=c.offsetHeight||270;
+  const ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  const bars=[{h:.42,q:'Q1\'23'},{h:.54,q:'Q2\'23'},{h:.66,q:'Q3\'23'},{h:.76,q:'Q4\'23'},{h:.84,q:'Q1\'24'},{h:.92,q:'Q2\'24'},{h:1,q:'Q3\'24'}];
+  let anim=0;
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0a0a0f';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(200,245,58,.08)';
+    ctx.font='10px DM Mono,monospace';ctx.textAlign='left';
+    ctx.fillStyle='rgba(200,245,58,.7)';
+    ctx.fillText('DAILY RECORDS PROCESSED (billions)',16,22);
+
+    const p=Math.min(anim/80,1);
+    const bw=34,gap=12,ox=24,oy=36,ch=H-oy-40;
+    bars.forEach((b,i)=>{
+      const x=ox+i*(bw+gap);
+      const bh=b.h*ch*p;
+      const done=i<4;
+      // bar glow
+      if(!done||i===bars.length-1){
+        const g=ctx.createLinearGradient(x,H-40-bh,x,H-40);
+        g.addColorStop(0,'rgba(200,245,58,.9)');
+        g.addColorStop(1,'rgba(200,245,58,.3)');
+        ctx.fillStyle=g;
+      } else {
+        ctx.fillStyle='rgba(30,50,10,.8)';
+      }
+      ctx.fillRect(x,H-40-bh,bw,bh);
+      // accent border
+      ctx.strokeStyle=done?'rgba(200,245,58,.3)':'rgba(200,245,58,.8)';
+      ctx.lineWidth=.8;
+      ctx.strokeRect(x,H-40-bh,bw,bh);
+      ctx.fillStyle='rgba(120,120,120,.7)';
+      ctx.font='9px DM Mono,monospace';ctx.textAlign='center';
+      ctx.fillText(b.q,x+bw/2,H-20);
+    });
+    // accent line
+    ctx.strokeStyle='rgba(200,245,58,.2)';ctx.lineWidth=.5;
+    for(let i=1;i<=4;i++){
+      const y=H-40-ch*(i/4);
+      ctx.beginPath();ctx.moveTo(16,y);ctx.lineTo(W-16,y);ctx.stroke();
+    }
+    ctx.fillStyle='rgba(200,245,58,.8)';ctx.font='bold 11px DM Mono,monospace';ctx.textAlign='left';
+    ctx.fillText('↑ 380% growth  |  Cost/TB -67%',16,H-4);
+    if(anim<90) anim++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── STREAM CANVAS ──
+(function(){
+  const c=document.getElementById('stream-canvas');
+  if(!c)return;
+  c.width=c.offsetWidth||440;c.height=c.offsetHeight||270;
+  const ctx=c.getContext('2d');
+  const W=c.width,H=c.height;
+  const lanes=['user-events','transactions','recommendations','clickstream'];
+  const colors=['rgba(60,130,255,.7)','rgba(60,130,255,.7)','rgba(200,245,58,.9)','rgba(60,130,255,.7)'];
+  let packets=[];let t=0;
+
+  function spawnPacket(){
+    const lane=Math.floor(Math.random()*4);
+    packets.push({lane,x:-60,w:Math.random()*36+30,speed:Math.random()*.8+1.2});
+  }
+  setInterval(spawnPacket,220);
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#080b0f';ctx.fillRect(0,0,W,H);
+    t+=.01;
+
+    ctx.fillStyle='rgba(200,245,58,.7)';ctx.font='10px DM Mono,monospace';ctx.textAlign='left';
+    ctx.fillText('KAFKA EVENT STREAM',16,20);
+    ctx.fillStyle='rgba(200,245,58,.9)';
+    ctx.beginPath();ctx.arc(W-20,14,4,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=.5+.5*Math.sin(t*4);ctx.fill();ctx.globalAlpha=1;
+
+    const laneH=36,laneGap=10,oy=36;
+    lanes.forEach((l,i)=>{
+      const y=oy+i*(laneH+laneGap);
+      ctx.fillStyle='rgba(12,22,30,.85)';ctx.strokeStyle=colors[i];ctx.lineWidth=.8;
+      ctx.beginPath();ctx.roundRect(12,y,W-24,laneH,3);ctx.fill();ctx.stroke();
+      ctx.fillStyle=colors[i];ctx.font='9px DM Mono,monospace';ctx.textAlign='left';
+      ctx.fillText(l,22,y+21);
+    });
+
+    packets=packets.filter(p=>{
+      const y=oy+p.lane*(laneH+laneGap);
+      p.x+=p.speed;
+      if(p.x>W+70)return false;
+      const lane=p.lane;
+      ctx.fillStyle=lane===2?'rgba(30,50,10,.9)':'rgba(15,25,40,.9)';
+      ctx.strokeStyle=colors[lane];ctx.lineWidth=.7;
+      ctx.beginPath();ctx.roundRect(p.x,y+6,p.w,laneH-12,3);ctx.fill();ctx.stroke();
+      return true;
+    });
+
+    ctx.fillStyle='rgba(200,245,58,.6)';ctx.font='10px DM Mono,monospace';ctx.textAlign='left';
+    ctx.fillText(`2.4M events/sec  |  lag: 12ms  |  partitions: 128`,16,H-8);
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── SCROLL REVEAL ──
+const rvEls=document.querySelectorAll('.rv');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vi');obs.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px -50px 0px'});
+rvEls.forEach(r=>obs.observe(r));
+
+// ── BOT ──
+const steps=[
+  {msg:"Great! What's your name?",type:'input',ph:'Your name...',k:'name'},
+  {msg:d=>`Nice to meet you, ${d.name}! What kind of collaboration?`,type:'choices',
+    choices:['Full-time Role','Contract','Consulting','Partnership'],k:'type'},
+  {msg:'What tech area or project?',type:'choices',
+    choices:['Pipeline / ETL','Real-Time Streaming','Data Warehouse','ML Platform','Cloud Infra'],k:'stack'},
+  {msg:'Budget range?',type:'choices',
+    choices:['Flexible','< $5k','$5k–$20k','$20k+'],k:'budget'},
+  {msg:'Any extra context? (optional)',type:'input',ph:'Drop a note...',k:'note'},
+  {msg:d=>`🙌 Thanks, ${d.name}! Got your details and will follow up soon. Let's build something great! ✌️`,type:'final'},
+];
+const bd={};let cs=0;
+
+function botStep(n){
+  const body=document.getElementById('botBody');
+  body.querySelectorAll('.b-choices,.b-irow').forEach(el=>el.remove());
+  cs=n;if(n>=steps.length)return;
+  const s=steps[n];
+  const m=document.createElement('div');m.className='b-msg show';
+  m.innerHTML=typeof s.msg==='function'?s.msg(bd):s.msg;
+  body.appendChild(m);
+  if(s.type==='choices'){
+    const div=document.createElement('div');div.className='b-choices';
+    s.choices.forEach(c=>{
+      const btn=document.createElement('button');btn.className='b-choice';btn.textContent=c;
+      btn.onclick=()=>{bd[s.k]=c;div.querySelectorAll('.b-choice').forEach(b=>b.classList.remove('sel'));
+        btn.classList.add('sel');setTimeout(()=>botStep(n+1),380);};
+      div.appendChild(btn);
+    });
+    body.appendChild(div);
+  } else if(s.type==='input'){
+    const row=document.createElement('div');row.className='b-irow';
+    const inp=document.createElement('input');inp.className='b-inp';inp.placeholder=s.ph;
+    const btn=document.createElement('button');btn.className='b-sub';btn.textContent='Enter →';
+    btn.onclick=()=>{bd[s.k]=inp.value||'—';botStep(n+1);};
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
+    row.appendChild(inp);row.appendChild(btn);body.appendChild(row);
+    setTimeout(()=>inp.focus(),80);
+  }
+  m.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// ── PARALLAX CHIPS ──
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  document.querySelectorAll('.chip').forEach((c,i)=>{
+    c.style.transform=`translateY(${y*(0.08+i*.04)}px)`;
+  });
+});
+</script>
+</body>
+</html>
